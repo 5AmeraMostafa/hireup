@@ -1,0 +1,270 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hireup/forget_password_screens/Forgetpass.dart';
+import 'package:hireup/firstjoptype.dart';
+import 'package:hireup/sign_in_screens/registerscreen.dart';
+
+class Login extends StatefulWidget {
+  const Login({super.key});
+
+  @override
+  State<Login> createState() => _LoginState();
+}
+
+class _LoginState extends State<Login> {
+  bool _isObscure = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 25.w),
+            child: Column(
+              children: [
+                /// Image
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 30.h),
+                  child: Image.asset(
+                    "assets/images/Login-bro.png",
+                    height: 0.30.sh,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+
+                Text(
+                  "Welcome Back!",
+                  style: TextStyle(
+                    fontSize: 30.sp,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF1A1D3D),
+                  ),
+                ),
+
+                SizedBox(height: 8.h),
+
+                Text(
+                  "Please login to your account",
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: 16.sp,
+                  ),
+                ),
+
+                SizedBox(height: 40.h),
+
+                /// Form
+                Column(
+                  children: [
+                    _buildTextField(
+                      hint: "Email Address",
+                      icon: Icons.email_outlined,
+                    ),
+
+                    SizedBox(height: 20.h),
+
+                    _buildTextField(
+                      hint: "Password",
+                      icon: Icons.lock_outline,
+                      isPassword: true,
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _isObscure
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                          color: Colors.grey,
+                          size: 22.sp,
+                        ),
+                        onPressed: () {
+                          setState(() => _isObscure = !_isObscure);
+                        },
+                      ),
+                    ),
+
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const Forgetpass(),
+                            ),
+                          );
+                        },
+                        child: Text(
+                          "Forgot Password?",
+                          style: TextStyle(
+                            color: const Color(0xff43B343),
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14.sp,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    SizedBox(height: 30.h),
+
+                    /// Login Button
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>  FirstJobType(),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        height: 55.h,
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [
+                              Color(0xff56C556),
+                              Color(0xff329232),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(15.r),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.green.withOpacity(0.3),
+                              blurRadius: 10.r,
+                              offset: Offset(0, 5.h),
+                            ),
+                          ],
+                        ),
+                        child: Center(
+                          child: Text(
+                            "Login",
+                            style: TextStyle(
+                              fontSize: 18.sp,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    SizedBox(height: 35.h),
+
+                    Row(
+                      children: [
+                        const Expanded(child: Divider()),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 10.w),
+                          child: Text(
+                            "Or Login with",
+                            style: TextStyle(
+                              color: Colors.grey,
+                              fontSize: 14.sp,
+                            ),
+                          ),
+                        ),
+                        const Expanded(child: Divider()),
+                      ],
+                    ),
+
+                    SizedBox(height: 25.h),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        _socialButton("assets/images/fb.png"),
+                        SizedBox(width: 25.w),
+                        _socialButton("assets/images/xx.png"),
+                        SizedBox(width: 25.w),
+                        _socialButton("assets/images/gmail.png"),
+                      ],
+                    ),
+
+                    SizedBox(height: 35.h),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Don't have an account? ",
+                          style: TextStyle(
+                            color: Colors.black54,
+                            fontSize: 14.sp,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const Registerscreen(),
+                              ),
+                            );
+                          },
+                          child: Text(
+                            "Register Now",
+                            style: TextStyle(
+                              color: const Color(0xff43B343),
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14.sp,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(height: 20.h),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTextField({
+    required String hint,
+    required IconData icon,
+    bool isPassword = false,
+    Widget? suffixIcon,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.grey[100],
+        borderRadius: BorderRadius.circular(15.r),
+      ),
+      child: TextFormField(
+        obscureText: isPassword ? _isObscure : false,
+        decoration: InputDecoration(
+          hintText: hint,
+          hintStyle: TextStyle(color: Colors.grey, fontSize: 15.sp),
+          prefixIcon: Icon(icon, color: const Color(0xff43B343), size: 22.sp),
+          suffixIcon: suffixIcon,
+          border: InputBorder.none,
+          contentPadding: EdgeInsets.symmetric(vertical: 18.h),
+        ),
+      ),
+    );
+  }
+
+  Widget _socialButton(String imagePath) {
+    return Container(
+      padding: EdgeInsets.all(12.r),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.15),
+            blurRadius: 12.r,
+            offset: Offset(0, 4.h),
+          ),
+        ],
+      ),
+      child: Image.asset(imagePath, height: 28.w, width: 28.w),
+    );
+  }
+}
