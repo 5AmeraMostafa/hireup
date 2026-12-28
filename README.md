@@ -6,11 +6,10 @@ Graduation project, Department of Information Technology, EELU, 2026. Supervised
 
 ## Screenshots
 
-| Role selection | Job details | Filter jobs | Accessibility profile |
+| | | | |
 | --- | --- | --- | --- |
-| ![](docs/screenshots/role-selection.png) | ![](docs/screenshots/job-details.png) | ![](docs/screenshots/filter-jobs.png) | ![](docs/screenshots/accessibility-profile.png) |
-| **Disability type** | **Accessibility settings** | **Forgot password** | **Candidate profile** |
-| ![](docs/screenshots/disability-type.png) | ![](docs/screenshots/accessibility-settings.png) | ![](docs/screenshots/forgot-password.png) | ![](docs/screenshots/candidate-profile.png) |
+| ![](docs/screenshots/role-selection.png)<br>Role selection | ![](docs/screenshots/job-details.png)<br>Job details | ![](docs/screenshots/filter-jobs.png)<br>Filter jobs | ![](docs/screenshots/accessibility-profile.png)<br>Accessibility profile |
+| ![](docs/screenshots/disability-type.png)<br>Disability type | ![](docs/screenshots/accessibility-settings.png)<br>Accessibility settings | ![](docs/screenshots/forgot-password.png)<br>Forgot password | ![](docs/screenshots/candidate-profile.png)<br>Candidate profile |
 
 ## What the app does
 
@@ -80,6 +79,6 @@ You need a Flutter SDK with Dart 3.9 or newer, and an emulator or a connected de
 
 - This repository is the Flutter front end. There is no HTTP client and no API layer: no `http`, no `dio`, no Firebase. Screens navigate, validate and hold their state, and job, message and notification data is local sample data. Connecting it to the .NET backend and the AI service was the next step, and those services were built by the other two teams.
 - Accounts, OTP and applications are local flows. They do not call a server yet.
-- The accessibility screens shown in the screenshots are not in this copy of the code; this repository covers the job-search flow described above.
+- Some of the screens in the screenshots above are part of the project's full build and are not in this copy of the code: role selection, disability type, accessibility profile, accessibility settings and filter jobs. This repository covers onboarding, accounts, preferences, job search and details, applications, tracking, messages, notifications and profile.
 - There is no state management package. Screens use `setState` and in-memory lists, so saved jobs and uploads reset when the app restarts.
 - There are no automated tests in the Flutter app.
