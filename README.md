@@ -1,6 +1,6 @@
 # HireUp
 
-HireUp is a job-search app for people with disabilities. A job seeker states their disability type and the accessibility features they need, the app shows jobs that declare those features, and they apply with a CV and a cover letter in a few taps. Employers post jobs, and the service side adds AI mock interviews with scoring and an AI CV classifier that sorts applicants by field.
+HireUp is a job-search app for job seekers and employers, built so that people with disabilities can actually use it. Most job platforms are not built that way: a candidate states their disability type and the accessibility features they need, sees only the jobs that declare those features, and applies with a CV and a cover letter in a few taps. Employers post jobs, and the service side adds AI mock interviews with scoring and an AI CV classifier that sorts applicants by field.
 
 Graduation project, Department of Information Technology, EELU, 2026. Supervised by Dr. Yasmine Mahmoud and Eng. Amr Gamal.
 
